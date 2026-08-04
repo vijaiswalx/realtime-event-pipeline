@@ -1,0 +1,19 @@
+event_id,order_id,user_id,session_id,product_id,category,quantity,amount,currency,event_ts,event_date
+or-0003,ord_0_00,user_00001,sess_0_00,prod_001,electronics,1,79.99,USD,2026-08-04 10:02:00,2026-08-04
+or-0010,ord_0_05,user_00006,sess_0_05,prod_010,books,3,73.50,USD,2026-08-04 10:37:00,2026-08-04
+or-0018,ord_0_10,user_00011,sess_0_10,prod_009,books,2,37.98,USD,2026-08-04 11:12:00,2026-08-04
+or-0026,ord_0_15,user_00016,sess_0_15,prod_007,sports,1,54.25,USD,2026-08-04 11:47:00,2026-08-04
+or-0033,ord_0_20,user_00001,sess_0_20,prod_005,apparel,3,104.97,USD,2026-08-04 12:22:00,2026-08-04
+or-0041,ord_0_25,user_00006,sess_0_25,prod_002,electronics,2,258.00,USD,2026-08-04 12:57:00,2026-08-04
+or-0049,ord_1_00,user_00001,sess_1_00,prod_001,electronics,1,79.99,USD,2026-08-05 10:02:00,2026-08-05
+or-0056,ord_1_05,user_00006,sess_1_05,prod_010,books,3,73.50,USD,2026-08-05 10:37:00,2026-08-05
+or-0064,ord_1_10,user_00011,sess_1_10,prod_009,books,2,37.98,USD,2026-08-05 11:12:00,2026-08-05
+or-0072,ord_1_15,user_00016,sess_1_15,prod_007,sports,1,54.25,USD,2026-08-05 11:47:00,2026-08-05
+or-0079,ord_1_20,user_00001,sess_1_20,prod_005,apparel,3,104.97,USD,2026-08-05 12:22:00,2026-08-05
+or-0087,ord_1_25,user_00006,sess_1_25,prod_002,electronics,2,258.00,USD,2026-08-05 12:57:00,2026-08-05
+or-0095,ord_2_00,user_00001,sess_2_00,prod_001,electronics,1,79.99,USD,2026-08-06 10:02:00,2026-08-06
+or-0102,ord_2_05,user_00006,sess_2_05,prod_010,books,3,73.50,USD,2026-08-06 10:37:00,2026-08-06
+or-0110,ord_2_10,user_00011,sess_2_10,prod_009,books,2,37.98,USD,2026-08-06 11:12:00,2026-08-06
+or-0118,ord_2_15,user_00016,sess_2_15,prod_007,sports,1,54.25,USD,2026-08-06 11:47:00,2026-08-06
+or-0125,ord_2_20,user_00001,sess_2_20,prod_005,apparel,3,104.97,USD,2026-08-06 12:22:00,2026-08-06
+or-0133,ord_2_25,user_00006,sess_2_25,prod_002,electronics,2,258.00,USD,2026-08-06 12:57:00,2026-08-06

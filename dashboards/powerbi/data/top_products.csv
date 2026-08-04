@@ -1,0 +1,7 @@
+product_id,category,order_count,units_sold,revenue_usd
+prod_002,electronics,3,6,774.00
+prod_005,apparel,3,9,314.91
+prod_001,electronics,3,3,239.97
+prod_010,books,3,9,220.50
+prod_007,sports,3,3,162.75
+prod_009,books,3,6,113.94
