@@ -1,6 +1,6 @@
 # Known limitations
 
-Be honest in interviews — claim only what this repo wires.
+Scope notes for this implementation.
 
 ## Streaming / Kafka
 
@@ -25,4 +25,4 @@ Be honest in interviews — claim only what this repo wires.
 
 - No alerting / on-call integration
 - Checkpoint reset + truncate required for clean Spark re-demos
-- CI not required for this portfolio slice
+- CI is not included in this repository yet
