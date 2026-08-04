@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: order_volume_daily
+    description: Daily order counts and revenue
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+      - name: order_count
+        tests: [not_null]
+
+  - name: conversion_rate_daily
+    description: "order_sessions / view_sessions per day"
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+      - name: conversion_rate
+        tests: [not_null]
+
+  - name: top_products
+    description: Products ranked by revenue
+    columns:
+      - name: product_id
+        tests: [not_null]
+
+  - name: funnel_daily
+    description: view → cart → order session counts
+    columns:
+      - name: date_day
+        tests: [not_null, unique]

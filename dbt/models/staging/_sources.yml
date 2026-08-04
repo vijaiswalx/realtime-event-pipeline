@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "RAW landing from Spark (Postgres) or dbt seeds (DuckDB low-RAM path)"
+    schema: raw
+    tables:
+      - name: page_views
+        description: Clean page view events
+        columns:
+          - name: event_id
+            tests: [not_null, unique]
+          - name: user_id
+            tests: [not_null]
+          - name: session_id
+            tests: [not_null]
+          - name: ts
+            tests: [not_null]
+
+      - name: cart_events
+        description: Clean add-to-cart events
+        columns:
+          - name: event_id
+            tests: [not_null, unique]
+          - name: user_id
+            tests: [not_null]
+          - name: quantity
+            tests: [not_null]
+
+      - name: orders
+        description: Clean order events
+        columns:
+          - name: event_id
+            tests: [not_null, unique]
+          - name: order_id
+            tests: [not_null]
+          - name: amount
+            tests: [not_null]
+          - name: user_id
+            tests: [not_null]

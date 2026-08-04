@@ -1,0 +1,18 @@
+# Copy to ~/.dbt/profiles.yml  OR  export DBT_PROFILES_DIR to this folder after copying to profiles.yml
+rtp:
+  target: duckdb   # low RAM default — no Docker
+  outputs:
+    duckdb:
+      type: duckdb
+      path: ../data/warehouse.duckdb
+      threads: 2
+
+    postgres:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: rtp
+      password: rtp
+      dbname: event_analytics
+      schema: public
+      threads: 2

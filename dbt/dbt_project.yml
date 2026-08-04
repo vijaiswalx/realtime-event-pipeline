@@ -1,0 +1,50 @@
+name: rtp
+version: 1.0.0
+config-version: 2
+profile: rtp
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: [target, dbt_packages, logs]
+
+seeds:
+  rtp:
+    +schema: raw
+    page_views:
+      +column_types:
+        ts: timestamp
+        _ingest_ts: timestamp
+        _partition: integer
+        _offset: integer
+    cart_events:
+      +column_types:
+        quantity: integer
+        unit_price: decimal(12,2)
+        ts: timestamp
+        _ingest_ts: timestamp
+        _partition: integer
+        _offset: integer
+    orders:
+      +column_types:
+        quantity: integer
+        amount: decimal(12,2)
+        ts: timestamp
+        _ingest_ts: timestamp
+        _partition: integer
+        _offset: integer
+
+models:
+  rtp:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+      metrics:
+        +schema: marts
+        +materialized: view
