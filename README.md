@@ -1,22 +1,55 @@
 # Real-Time Event Analytics Pipeline
 
-Commerce events → Kafka → PySpark → warehouse → dbt → Power BI (~2 YOE DE portfolio).
+End-to-end streaming analytics for commerce events:
 
-| Phase | Status | Deliverable |
-|-------|--------|-------------|
-| 1 | Done | Producers + schemas + peek + Redpanda compose |
-| 2 | Done | PySpark → Postgres RAW (+ quarantine) |
-| 3 | Done | dbt staging / marts / metrics (DuckDB, no Docker) |
-| 4 | **Done** | Power BI CSVs + HTML demo + runbook / limitations |
+```
+Python producers → Kafka (Redpanda) → PySpark → Warehouse RAW
+        → dbt (staging / marts / metrics) → Power BI
+```
 
-Docs: [architecture](./docs/architecture.md) · [metrics](./docs/metrics.md) · [demo runbook](./docs/demo-runbook.md) · [limitations](./docs/known-limitations.md) · [Power BI guide](./dashboards/POWERBI_BUILD.md)
+## Architecture
 
----
+```
+page_view / add_to_cart / order events
+        ↓
+Kafka topics (keyed by user_id)
+        ↓
+PySpark micro-batch consumer (validate + quarantine)
+        ↓
+Warehouse RAW tables
+        ↓
+dbt staging → dims / fct_orders → metric views
+        ↓
+Power BI (or HTML demo report)
+```
 
-## Quick demo (low RAM — no Docker)
+Details: [`docs/architecture.md`](./docs/architecture.md)
+
+## Stack
+
+| Layer | Technology |
+|-------|------------|
+| Event simulation | Python |
+| Messaging | Redpanda (Kafka API) |
+| Stream processing | PySpark (structured streaming, micro-batch) |
+| Warehouse | DuckDB (local) / PostgreSQL |
+| Modeling | dbt |
+| BI | Power BI · Plotly HTML report |
+
+## Metrics
+
+| Metric | Definition |
+|--------|------------|
+| Order volume | Daily order count and revenue |
+| Conversion rate | `order_sessions / view_sessions` per day |
+| Top products | Revenue and order count by product |
+| Funnel | view → cart → order (session counts) |
+
+Full definitions: [`docs/metrics.md`](./docs/metrics.md)
+
+## Quickstart (local)
 
 ```bash
-cd realtime-event-pipeline
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp -n .env.example .env
@@ -28,66 +61,37 @@ python scripts/export_powerbi_csvs.py
 python dashboards/generate_demo_report.py
 ```
 
-Open `dashboards/demo_report.html` in a browser.
+- HTML report: `dashboards/demo_report.html`
+- Power BI CSVs: `dashboards/powerbi/data/` — see [`dashboards/POWERBI_BUILD.md`](./dashboards/POWERBI_BUILD.md)
 
-Power BI Desktop: import CSVs from `dashboards/powerbi/data/` — follow [`dashboards/POWERBI_BUILD.md`](./dashboards/POWERBI_BUILD.md).
-
----
-
-## Stack
-
-| Layer | Tech |
-|-------|------|
-| Events | Python producer |
-| Broker | Redpanda (Kafka API) — optional Docker |
-| Stream | PySpark micro-batch — optional |
-| Warehouse | DuckDB (default) / Postgres (Docker) |
-| Transform | dbt |
-| BI | Power BI CSVs + Plotly HTML demo |
-
----
-
-## Metrics (locked)
-
-| Metric | Definition |
-|--------|------------|
-| Order volume | Daily order count + revenue |
-| Conversion rate | `order_sessions / view_sessions` per day |
-| Top products | Revenue + order count |
-| Funnel | view → cart → order sessions |
-
-Details: [`docs/metrics.md`](./docs/metrics.md)
-
----
-
-## Capstone checklist
-
-- [x] Architecture documented end-to-end
-- [x] dbt tests green on demo load (`dbt test`)
-- [x] Conversion definition matches dashboard/docs
-- [x] Low-RAM demo runs without Docker
-- [x] Known limitations written (no overclaim)
-- [x] Raw vs mart row-count DQ script
-- [x] Power BI page specs + CSV dataset export
-- [x] HTML demo report as PBIX alternate
-
----
-
-## Full Docker path (when RAM allows)
+## Streaming path (Docker)
 
 ```bash
 docker compose up -d
 python producers/produce_events.py --duration 20
 python spark/consume_to_raw.py --mode once --reset-checkpoint
-# dbt --target postgres, then export / connect Power BI
 ```
 
----
+Then run dbt against the Postgres target and refresh BI exports.
 
-## Repo layout
+## Project layout
 
 ```
-producers/   consumers/   spark/
-dbt/         sql/         docs/
-scripts/     dashboards/  # Power BI CSVs + HTML demo
+producers/     Event simulators
+consumers/     Kafka debug utilities
+spark/         Kafka → RAW streaming job
+dbt/           Staging, marts, metrics, tests
+sql/           DDL, reporting views, DQ checks
+dashboards/    Power BI assets + HTML demo
+docs/          Architecture, metrics, runbooks
+scripts/       Demo and export helpers
 ```
+
+## Documentation
+
+- [Architecture](./docs/architecture.md)
+- [Metrics](./docs/metrics.md)
+- [Warehouse notes](./docs/warehouse.md)
+- [Demo runbook](./docs/demo-runbook.md)
+- [Known limitations](./docs/known-limitations.md)
+- [Power BI guide](./dashboards/POWERBI_BUILD.md)
