@@ -1,4 +1,4 @@
-# Optional full stack — skip when RAM is low; use dbt DuckDB + seeds instead.
+# Streaming stack: Redpanda (Kafka API) + PostgreSQL warehouse
 services:
   redpanda:
     image: redpandadata/redpanda:v24.2.4

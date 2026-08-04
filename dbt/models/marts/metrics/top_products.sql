@@ -1,4 +1,4 @@
--- Top products by revenue and by order count (all time in demo window)
+-- Top products by revenue and by order count
 select
     product_id,
     category,

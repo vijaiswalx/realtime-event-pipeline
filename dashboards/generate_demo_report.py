@@ -113,7 +113,7 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.write_html(str(OUT), include_plotlyjs="cdn", full_html=True)
     print(f"wrote {OUT.relative_to(ROOT)}")
-    print("open in browser for the Phase 4 visual demo (Power BI alternate)")
+    print("open in browser for the visual demo (Power BI alternate)")
     return 0
 
 

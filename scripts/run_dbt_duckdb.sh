@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Low-RAM Phase 3 demo — no Docker required.
+# Local dbt run against DuckDB (seeds → models → tests).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"

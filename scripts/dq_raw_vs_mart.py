@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row-count check: raw vs mart for the demo window."""
+"""Row-count check: raw vs mart tables."""
 
 from __future__ import annotations
 

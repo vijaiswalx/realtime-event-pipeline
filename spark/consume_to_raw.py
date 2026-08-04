@@ -4,7 +4,7 @@
   python spark/consume_to_raw.py --mode once --reset-checkpoint
   python spark/consume_to_raw.py --mode streaming --interval 10
 
-Requires Docker (Postgres + Redpanda). Skip when RAM is low — use dbt DuckDB seeds.
+Requires Docker Compose (Postgres + Redpanda). For local analytics without Docker, use dbt DuckDB seeds.
 """
 from __future__ import annotations
 

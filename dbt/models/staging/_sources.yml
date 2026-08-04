@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    description: "RAW landing from Spark (Postgres) or dbt seeds (DuckDB low-RAM path)"
+    description: "RAW landing from Spark (Postgres) or dbt seeds (DuckDB local path)"
     schema: raw
     tables:
       - name: page_views

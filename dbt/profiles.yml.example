@@ -1,6 +1,6 @@
 # Copy to ~/.dbt/profiles.yml  OR  export DBT_PROFILES_DIR to this folder after copying to profiles.yml
 rtp:
-  target: duckdb   # low RAM default — no Docker
+  target: duckdb   # local default
   outputs:
     duckdb:
       type: duckdb

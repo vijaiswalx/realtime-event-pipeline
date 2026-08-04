@@ -3,16 +3,18 @@
 ```
 Python producers
       ↓
-Kafka / Redpanda topics                 ← Phase 1 (Docker optional)
+Kafka / Redpanda topics
       ↓
-PySpark micro-batch → RAW               ← Phase 2 (Docker optional)
+PySpark micro-batch → RAW
       ↓
-dbt staging → marts → metrics           ← Phase 3 (DuckDB seeds offline)
+dbt staging → marts → metrics
       ↓
-Power BI / HTML demo report             ← Phase 4
+Power BI / HTML demo report
 ```
 
-## Low-RAM path (default)
+## Local analytics path
+
+Use seeded RAW data in DuckDB — no broker required:
 
 ```
 dbt seeds → raw.* → staging → marts/metrics
@@ -20,7 +22,7 @@ dbt seeds → raw.* → staging → marts/metrics
                 → demo_report.html
 ```
 
-## Full path
+## Streaming path
 
 ```
 produce → Redpanda → Spark → Postgres raw.* → dbt (postgres) → BI
@@ -34,7 +36,7 @@ produce → Redpanda → Spark → Postgres raw.* → dbt (postgres) → BI
 | `events.add_to_cart` | 3 | `user_id` |
 | `events.order` | 3 | `user_id` |
 
-## BI pages (Phase 4)
+## BI pages
 
 1. **Sales trends** — daily orders + revenue  
 2. **Product performance** — top products by revenue / orders  

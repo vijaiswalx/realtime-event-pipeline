@@ -1,6 +1,6 @@
-# Metric definitions (Phase 3)
+# Metric definitions
 
-These definitions are authoritative for dashboards (Phase 4). Do not redefine in Power BI without updating this file.
+These definitions are authoritative for dashboards. Keep Power BI measures aligned with this file.
 
 ## Order volume (daily)
 
@@ -27,7 +27,7 @@ Model: `marts.conversion_rate_daily` · SQL view: `reporting.v_conversion_rate_d
 
 ## Top products
 
-All-time (within loaded demo window):
+Across the loaded dataset:
 
 - Rank by `revenue_usd` (primary)
 - Also expose `order_count` and `units_sold`

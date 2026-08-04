@@ -1,9 +1,9 @@
 # Warehouse
 
-| Mode | Engine | When |
-|------|--------|------|
-| **Low RAM (default)** | DuckDB file `data/warehouse.duckdb` | No Docker — dbt seeds → models |
-| **Full stack** | PostgreSQL `event_analytics` | Docker available — Spark lands RAW |
-| **Production target** | Snowflake `RAW` | Same table names when credentials exist |
+| Mode | Engine | Notes |
+|------|--------|-------|
+| **Local** | DuckDB (`data/warehouse.duckdb`) | dbt seeds → models; default for local runs |
+| **Docker** | PostgreSQL (`event_analytics`) | Spark lands RAW tables |
+| **Production target** | Snowflake `RAW` | Same logical table names; connector not configured in this repo |
 
-See Phase 3: `dbt/` + [`metrics.md`](./metrics.md).
+Models and metrics: `dbt/` · [`metrics.md`](./metrics.md)

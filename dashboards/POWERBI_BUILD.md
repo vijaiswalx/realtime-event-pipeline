@@ -31,7 +31,7 @@ In Power BI Desktop → **Get data → Text/CSV** → load:
 
 ## 2. Page: Sales trends
 
-**Purpose:** near-real-time / daily sales pulse (refresh = re-run export + refresh PBIX).
+**Purpose:** daily sales pulse (refresh = re-run export + refresh PBIX).
 
 Visuals:
 
@@ -66,19 +66,18 @@ Visuals:
 1. Funnel or clustered bar — for selected day(s): `view_sessions` → `cart_sessions` → `order_sessions` from `funnel_daily`
 2. Line chart — `conversion_rate_daily[date_day]` vs `conversion_rate` (format as %)
 
-**Conversion definition (locked):**  
-`order_sessions / view_sessions` — see `docs/metrics.md`. Do **not** redefine in DAX unless you update that doc.
+**Conversion definition:**  
+`order_sessions / view_sessions` — see `docs/metrics.md`. Keep Power BI measures aligned with that definition.
 
 ---
 
-## 5. Publish / evidence
+## 5. Sharing
 
-Project accepts any of:
+Options:
 
-- `.pbix` checked into `dashboards/powerbi/` (if size allows), **or**
-- published Power BI link in README, **or**
-- screen recording / screenshots in `dashboards/screenshots/`, **or**
-- the generated HTML demo: `dashboards/demo_report.html` (low-RAM alternate)
+- Save a `.pbix` under `dashboards/powerbi/`
+- Publish to Power BI Service and link from the README
+- Use the HTML report at `dashboards/demo_report.html`
 
 ---
 
@@ -86,5 +85,5 @@ Project accepts any of:
 
 | Mode | How |
 |------|-----|
-| Low RAM | `bash scripts/run_dbt_duckdb.sh && python scripts/export_powerbi_csvs.py` then Refresh in PBI |
-| Full Docker | produce → Spark → dbt postgres → export / direct Postgres connector |
+| Local | `bash scripts/run_dbt_duckdb.sh && python scripts/export_powerbi_csvs.py` then Refresh in Power BI |
+| Docker | produce → Spark → dbt (postgres) → export, or connect Power BI to Postgres |
